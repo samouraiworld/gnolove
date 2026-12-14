@@ -96,6 +96,11 @@ repositories:
     category: samourai
     status: active
     description: "Infrastructure-as-Code toolkit for deploying and operating Gnoland validator and sentry nodes "
+  - id: samouraiworld/gno-node-supervisor
+    branch: main
+    category: samourai
+    status: active
+    description: "Runs a gno.land node across coordinated upgrades: gnosupervisor"
   - id: samouraiworld/katana
     branch: master
     category: samourai
