@@ -32,14 +32,14 @@ func TestRepositoryRegistryProductionAndLegacyEnv(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(repos) != 59 {
+	if len(repos) != 60 {
 		t.Fatalf("got %d repositories", len(repos))
 	}
 	branches := map[string]string{}
 	for _, r := range repos {
 		branches[r.ID] = r.BaseBranch
 	}
-	if branches["gnoswap-labs/gnoswap-interface"] != "develop" || branches["allinbits/gno-realms"] != "master" || branches["private/secret"] != "" || branches["gnolang/gnopls"] != "" {
+	if branches["gnoswap-labs/gnoswap-interface"] != "develop" || branches["allinbits/gno-realms"] != "master" || branches["samouraiworld/gno-node-supervisor"] != "main" || branches["private/secret"] != "" || branches["gnolang/gnopls"] != "" {
 		t.Fatal(branches)
 	}
 }

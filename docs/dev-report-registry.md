@@ -1,6 +1,6 @@
 # Dev Report registry rollout
 
-The YAML catalogue is authoritative: 59 canonical repositories, including the `gnolang/gnopls` → `gnoverse/gnopls` alias. Unavailable `gnolang/gnokey-mobile` is not ingested. The legacy environment list is ignored. Historical rows and report JSON are retained.
+The YAML catalogue is authoritative: 60 canonical public repositories, including the `gnolang/gnopls` → `gnoverse/gnopls` alias. Only public repositories belong in this catalogue; private repositories are excluded by policy and blocked by public-visibility attestation on every restart. Unavailable `gnolang/gnokey-mobile` is not ingested. The legacy environment list is ignored. Historical rows and report JSON are retained.
 
 ## Before deployment
 
@@ -19,7 +19,7 @@ GitHub HTTP 500/502/503/504 responses and rate-limit errors use the same bounded
 
 ## Acceptance after deployment
 
-- `/repositories` returns the reviewed catalogue (59 entries unless a repository becomes private), with `gnoverse/gnopls` replacing the old name and mobile history retained.
+- `/repositories` returns the reviewed catalogue (60 entries unless a repository becomes private), with `gnoverse/gnopls` replacing the old name and mobile history retained.
 - Wait for successful per-repository checkpoints; inspect logged failures and GitHub rate limits. Compare weekly/monthly core and Memba totals with stored rows.
 - `/repositories/stats` counts recently merged old PRs by merge date, current open totals, and distinct period authors without join multiplication.
 - Validate explicit core, all and custom scopes in Memba. A missing catalogue must not fall back from all to core.
